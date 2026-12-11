@@ -1,0 +1,118 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+    <meta charset="UTF-8">
+    <title>Калькулятор ЧПУ</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background: #eef2f7;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            margin: 0;
+            padding: 20px;
+        }
+        .card {
+            background: white;
+            padding: 30px;
+            border-radius: 12px;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+            width: 420px;
+        }
+        h1 {
+            text-align: center;
+            color: #2c3e50;
+            margin-top: 0;
+            font-size: 22px;
+        }
+        label {
+            display: block;
+            margin: 10px 0 4px;
+            color: #555;
+            font-size: 14px;
+        }
+        select, input {
+            width: 100%;
+            padding: 10px;
+            border: 1px solid #ddd;
+            border-radius: 6px;
+            box-sizing: border-box;
+            font-size: 15px;
+            margin-bottom: 8px;
+        }
+        button {
+            width: 100%;
+            margin-top: 16px;
+            padding: 12px;
+            background: #3498db;
+            color: white;
+            border: none;
+            border-radius: 6px;
+            font-size: 16px;
+            cursor: pointer;
+        }
+        button:hover { background: #2980b9; }
+        .fields { display: none; }
+        .fields.active { display: block; }
+    </style>
+</head>
+<body>
+    <div class="card">
+        <h1>Калькулятор расчётов ЧПУ</h1>
+        <form action="/calculate" method="POST" id="form">
+            <label>Тип расчёта:</label>
+            <select name="calc_type" id="calc_type" onchange="showFields()">
+                <option value="">— Выберите —</option>
+                <option value="rpm">Обороты шпинделя (RPM)</option>
+                <option value="feed">Минутная подача</option>
+                <option value="chipload">Подача на зуб</option>
+                <option value="time">Время прохода</option>
+            </select>
+
+            <div id="rpm" class="fields">
+                <label>Скорость резания Vc (м/мин):</label>
+                <input type="text" name="vc" placeholder="например 120">
+                <label>Диаметр инструмента D (мм):</label>
+                <input type="text" name="diameter" placeholder="например 10">
+            </div>
+
+            <div id="feed" class="fields">
+                <label>Обороты n (об/мин):</label>
+                <input type="text" name="rpm" placeholder="например 3000">
+                <label>Число зубьев z:</label>
+                <input type="text" name="teeth" placeholder="например 4">
+                <label>Подача на зуб fz (мм/зуб):</label>
+                <input type="text" name="fz" placeholder="например 0.05">
+            </div>
+
+            <div id="chipload" class="fields">
+                <label>Минутная подача F (мм/мин):</label>
+                <input type="text" name="feed" placeholder="например 600">
+                <label>Обороты n (об/мин):</label>
+                <input type="text" name="rpm2" placeholder="например 3000">
+                <label>Число зубьев z:</label>
+                <input type="text" name="teeth2" placeholder="например 4">
+            </div>
+
+            <div id="time" class="fields">
+                <label>Длина прохода (мм):</label>
+                <input type="text" name="length" placeholder="например 150">
+                <label>Подача F (мм/мин):</label>
+                <input type="text" name="feed_time" placeholder="например 400">
+            </div>
+
+            <button type="submit">Рассчитать</button>
+        </form>
+    </div>
+
+    <script>
+        function showFields() {
+            document.querySelectorAll('.fields').forEach(el => el.classList.remove('active'));
+            const type = document.getElementById('calc_type').value;
+            if (type) document.getElementById(type).classList.add('active');
+        }
+    </script>
+</body>
+</html>
